@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MySchool — Vision & Mission</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 48px;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">My<span class="dot">.</span>School</a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="visi.html" class="active">Vision</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="post.html">Posts</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <h1>Vision &<br>Mission</h1>
+  <p class="page-header-sub">The principles and aspirations that guide every decision we make as a school.</p>
+</div>
+
+<div class="section">
+
+  <div class="vision-block fade-up">
+    <div class="vision-label">Our Vision</div>
+    <p class="vision-text">
+      To become a leading school with strong character, academic excellence, and a generation of students ready to face the future.
+    </p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: start;">
+    <div>
+      <div class="section-tag">Our Mission</div>
+      <p style="font-size: 13px; color: var(--gray-3); line-height: 1.8; margin-top: 12px;">Three pillars that define how we work every single day.</p>
+    </div>
+    <ul class="mission-list">
+      <li class="mission-item fade-up">
+        <span class="mission-num">01</span>
+        <span class="mission-text">Provide quality education that is relevant, engaging, and accessible to every student regardless of background.</span>
+      </li>
+      <li class="mission-item fade-up">
+        <span class="mission-num">02</span>
+        <span class="mission-text">Build student character through discipline, integrity, and values that will serve them throughout their lives.</span>
+      </li>
+      <li class="mission-item fade-up">
+        <span class="mission-num">03</span>
+        <span class="mission-text">Encourage creativity, critical thinking, and innovation as core pillars of the learning process.</span>
+      </li>
+    </ul>
+  </div>
+
+  <div style="margin-top: 80px;">
+    <div class="section-tag">Core Values</div>
+    <div class="values-grid">
+      <div class="card fade-up">
+        <div class="card-num">VALUE 01</div>
+        <h3>Integrity</h3>
+        <p>We act with honesty and hold ourselves to the highest ethical standards in everything we do.</p>
+      </div>
+      <div class="card fade-up">
+        <div class="card-num">VALUE 02</div>
+        <h3>Excellence</h3>
+        <p>We pursue academic and personal excellence, pushing each student to reach their full potential.</p>
+      </div>
+      <div class="card fade-up">
+        <div class="card-num">VALUE 03</div>
+        <h3>Community</h3>
+        <p>We foster a supportive, inclusive environment where every student feels they belong.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span class="footer-brand">My<span style="color:var(--accent);">.</span>School</span>
+  <span>&copy; 2025 MySchool. All rights reserved.</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

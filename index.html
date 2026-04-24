@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MySchool — Home</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero {
+      min-height: calc(100vh - 64px);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 0 40px;
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.5s 0.1s ease forwards;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(52px, 8vw, 104px);
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -4px;
+      line-height: 0.95;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.55s 0.18s ease forwards;
+    }
+
+    .hero h1 .accent-word {
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--gray-4);
+      max-width: 460px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.55s 0.26s ease forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.55s 0.34s ease forwards;
+    }
+
+    .btn-primary {
+      background: var(--black);
+      color: var(--white);
+      padding: 13px 28px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.2px;
+    }
+
+    .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+
+    .btn-ghost {
+      color: var(--gray-4);
+      padding: 13px 20px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .btn-ghost:hover { color: var(--black); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      opacity: 0;
+      animation: fadeUp 0.55s 0.42s ease forwards;
+    }
+
+    .stat-item {
+      padding: 28px 0;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -1.5px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--gray-3);
+      letter-spacing: 0.5px;
+    }
+
+    /* about strip */
+    .about-strip {
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .about-strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      background: var(--gray-1);
+      border-radius: 20px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-visual-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 96px;
+      font-weight: 800;
+      color: rgba(13,13,13,0.06);
+      letter-spacing: -4px;
+      position: absolute;
+      bottom: -10px;
+      left: 16px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .about-visual-icon { font-size: 64px; position: relative; z-index: 1; }
+
+    .about-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: var(--white);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .about-content h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      font-size: 14px;
+      color: var(--gray-4);
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .about-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      margin-top: 8px;
+      transition: gap 0.2s;
+    }
+
+    .about-link:hover { gap: 12px; }
+
+    @media (max-width: 768px) {
+      .hero { padding: 0 20px; min-height: auto; }
+      .hero-main { padding: 56px 0 32px; }
+      .hero h1 { letter-spacing: -2px; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .hero-stats .stat-item:nth-child(3) { grid-column: 1 / -1; border-right: none; border-top: 1px solid var(--border); }
+      .about-strip-inner { grid-template-columns: 1fr; gap: 40px; padding: 56px 20px; }
+      .about-visual { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">My<span class="dot">.</span>School</a>
+  <ul>
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="visi.html">Vision</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="post.html">Posts</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-main">
+    <span class="hero-eyebrow">Est. 2005 — Medan, Indonesia</span>
+    <h1>Building<br><span class="accent-word">Bright</span><br>Futures.</h1>
+    <p class="hero-desc">A school committed to academic excellence, strong character, and nurturing the full potential of every student.</p>
+    <div class="hero-actions">
+      <a href="about.html" class="btn-primary">Explore School</a>
+      <a href="post.html" class="btn-ghost">Latest News →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">1.2K+</div>
+      <div class="stat-label">Active Students</div>
+    </div>
+    <div class="stat-item" style="padding-left: 32px;">
+      <div class="stat-num">80+</div>
+      <div class="stat-label">Qualified Teachers</div>
+    </div>
+    <div class="stat-item" style="padding-left: 32px;">
+      <div class="stat-num">20yr</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+  </div>
+</section>
+
+<div class="about-strip">
+  <div class="about-strip-inner">
+    <div class="about-visual">
+      <div class="about-visual-text">EDU</div>
+      <div class="about-visual-icon">🏫</div>
+      <span class="about-badge">Since 2005</span>
+    </div>
+    <div class="about-content">
+      <div class="section-tag">Who We Are</div>
+      <h2>Quality Education for Every Student</h2>
+      <p>Our school provides a holistic learning environment where academics meet character development. We believe every student has unique potential waiting to be discovered.</p>
+      <p>From classrooms to extracurricular activities, we equip students with skills and values they need to thrive in a changing world.</p>
+      <a href="visi.html" class="about-link">Read our vision & mission →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-brand">My<span style="color:var(--accent);">.</span>School</span>
+  <span>&copy; 2025 MySchool. All rights reserved.</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
